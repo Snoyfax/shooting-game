@@ -7,6 +7,7 @@ from settings import (
     WIDTH, HEIGHT, FPS, TITLE, HIGHSCORE_FILE,
     ENEMY_SPAWN_MS, START_LIVES, SCORE_PER_ENEMY,
     WHITE, YELLOW, RED, HUD_SHADE, GAME_OVER_SHADE,
+    BULLET_LIMIT,
 )
 from entities import Background, Player, Enemy
 
@@ -74,7 +75,7 @@ class Game:
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:
                     self.running = False
-                elif event.key== pygame.K_SPACE and not self.game_over:
+                elif event.key== pygame.K_SPACE and not self.game_over and len(self.bullets) < BULLET_LIMIT:
                     bullet=self.player.shoot()
                     self.bullets.add(bullet)
                     self.all_sprites.add(bullet)
