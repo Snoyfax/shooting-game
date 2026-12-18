@@ -5,7 +5,7 @@ import pygame
 
 from settings import (
     WIDTH, HEIGHT, FPS, TITLE, HIGHSCORE_FILE,
-    ENEMY_SPAWN_MS, START_LIVES, SCORE_PER_ENEMY,
+    ENEMY_SPAWN_MS, START_LIVES,
     WHITE, YELLOW, RED, HUD_SHADE, GAME_OVER_SHADE,
 )
 from entities import Background, Player, Enemy
@@ -103,10 +103,14 @@ class Game:
         self.bullets.update()
         self.enemies.update()
 
-        hit=pygame.sprite.groupcollide(
-            self.enemies, self.bullets, True, True
-        )
-        self.score+=len(hit)*SCORE_PER_ENEMY
+        
+        hit = pygame.sprite.groupcollide(self.enemies, self.bullets, False, True)
+        for enemy, bullets in hit.items():
+            enemy.lives -= len(bullets)
+            if(enemy.lives <= 0):
+                self.score += enemy.score
+                enemy.kill()
+
 
         enempla=pygame.sprite.spritecollide(self.player, self.enemies, True)
         self.lives-=len(enempla)

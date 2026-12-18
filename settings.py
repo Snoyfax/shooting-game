@@ -21,6 +21,7 @@ ENEMY_FRAMES = (
     ("enemy-big.png", (3, 2, 26, 30), 2),              # 52 x 60
 )
 
+
 # 배경 (아래로 흐르는 속도, 픽셀/프레임)
 BACKGROUND_IMAGE = "desert-backgorund-looped.png"
 CLOUDS_IMAGE = "clouds-transparent.png"
@@ -41,7 +42,9 @@ ENEMY_SPAWN_MS = 700  # 몇 밀리초마다 적이 하나씩 나타나는가
 
 # 게임 규칙
 START_LIVES = 3
-SCORE_PER_ENEMY = 10
+SCORE_SMALL_ENEMY = 10
+SCORE_MIDDLE_ENEMY = 25
+SCORE_BIG_ENEMY = 50
 
 # 색 (R, G, B) / 반투명 막 (R, G, B, 투명도)
 WHITE = (255, 255, 255)

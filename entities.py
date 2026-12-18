@@ -9,6 +9,7 @@ from settings import (
     PLAYER_FRAME, BULLET_FRAME, ENEMY_FRAMES,
     BACKGROUND_IMAGE, CLOUDS_IMAGE, BACKGROUND_SCALE, BACKGROUND_SPEED, CLOUDS_SPEED,
     PLAYER_SPEED, BULLET_SPEED, ENEMY_SPEED_MIN, ENEMY_SPEED_MAX,
+    SCORE_SMALL_ENEMY, SCORE_MIDDLE_ENEMY, SCORE_BIG_ENEMY
 )
 
 _image_cache = {}
@@ -96,6 +97,12 @@ class Enemy(pygame.sprite.Sprite):
         super().__init__()
         self.image = load_frame(*random.choice(ENEMY_FRAMES))
         x = random.randint(0, WIDTH - self.image.get_width())
+        self.type = {(ENEMY_FRAMES[0][1][2]*ENEMY_FRAMES[0][2], ENEMY_FRAMES[0][1][3]*ENEMY_FRAMES[0][2]): 1, 
+                     (ENEMY_FRAMES[1][1][2]*ENEMY_FRAMES[1][2], ENEMY_FRAMES[1][1][3]*ENEMY_FRAMES[1][2]): 2,
+                     (ENEMY_FRAMES[2][1][2]*ENEMY_FRAMES[2][2], ENEMY_FRAMES[2][1][3]*ENEMY_FRAMES[2][2]): 3
+                    }[self.image.get_size()]
+        self.lives = self.type
+        self.score = {1:SCORE_SMALL_ENEMY, 2:SCORE_MIDDLE_ENEMY, 3:SCORE_BIG_ENEMY}[self.type]
         self.rect = self.image.get_rect(bottomleft=(x, 0))
         self.speed = random.randint(ENEMY_SPEED_MIN, ENEMY_SPEED_MAX)
 
